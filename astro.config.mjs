@@ -6,6 +6,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     sitemap({
+      lastmod: new Date(),
       filter: (page) =>
         !page.endsWith('/search') &&
         !page.endsWith('/404') &&

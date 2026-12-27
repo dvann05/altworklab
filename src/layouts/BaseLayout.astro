@@ -9,6 +9,7 @@ interface Props {
   ogImage?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  omitCanonical?: boolean;
   pubDate?: Date;
   updatedDate?: Date;
   jsonLd?: Record<string, unknown>;
@@ -21,6 +22,7 @@ const {
   ogImage = '/og/default.png',
   type = 'website',
   noindex = false,
+  omitCanonical = false,
   pubDate,
   updatedDate,
   jsonLd,
@@ -59,7 +61,12 @@ const defaultJsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_TITLE,
       url: SITE_URL,
-      logo: `${SITE_URL}/favicon.svg`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/logo.png`,
+        width: 512,
+        height: 512,
+      },
     },
   ],
 };
@@ -74,7 +81,9 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} RSS Feed`} href="/rss.xml" />
 
     <title>{fullTitle}</title>
