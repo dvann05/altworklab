@@ -79,7 +79,7 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -116,13 +116,13 @@ const year = new Date().getFullYear();
     <!-- Structured Data (JSON-LD) -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultJsonLd)} />
 
-    <!-- Prevent dark-mode flash -->
+    <!-- Default to light theme unless user explicitly chose dark -->
     <script is:inline>
       (function () {
         const stored = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored || (prefersDark ? 'dark' : 'light');
-        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (stored === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
       })();
     </script>
   </head>
@@ -136,38 +136,36 @@ const year = new Date().getFullYear();
           <span>{SITE_TITLE}</span>
         </a>
 
-        <div class="nav-wrap">
-          <nav class="nav" aria-label="Main navigation">
-            {CATEGORIES.map((cat) => (
-              <a
-                href={`/category/${cat.slug}`}
-                class={cleanPath === `/category/${cat.slug}` ? 'active' : ''}
-              >
-                {cat.name}
-              </a>
-            ))}
-          </nav>
-
-          <div class="header-actions">
-            <a class="icon-btn" href="/search" aria-label="Search articles">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-              </svg>
-              <span>Search</span>
-              <span class="kbd">/</span>
-            </a>
-
-            <button
-              type="button"
-              class="icon-btn"
-              id="theme-toggle"
-              aria-label="Toggle dark mode"
-              title="Toggle light/dark mode"
+        <nav class="nav" aria-label="Main navigation">
+          {CATEGORIES.map((cat) => (
+            <a
+              href={`/category/${cat.slug}`}
+              class={cleanPath === `/category/${cat.slug}` ? 'active' : ''}
             >
-              <span id="theme-icon" aria-hidden="true">◐</span>
-            </button>
-          </div>
+              {cat.name}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-btn" href="/search" aria-label="Search articles">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span>Search</span>
+            <span class="kbd">/</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Toggle light/dark mode"
+          >
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
         </div>
       </div>
     </header>
