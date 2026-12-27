@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_URL, SITE_EMAIL } from '../consts';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description={`Privacy Policy for ${SITE_TITLE} covering analytics, advertising cookies, data privacy rights, and contact information.`}
+>
+  <article class="article-wrap prose">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: December 28, 2026</em></p>
+
+    <p>
+      At <strong>{SITE_TITLE}</strong> (<a href={SITE_URL}>{SITE_URL}</a>), respecting your privacy is a core priority.
+      This Privacy Policy explains what information is collected when you visit our website and how it is used.
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      {SITE_TITLE} is a content publication and does not require account registration to read articles.
+      When you browse our site, standard technical information—such as browser type, referring URL,
+      approximate region, and pages visited—may be logged automatically by our hosting infrastructure
+      or privacy-respecting analytics tools to improve site speed and content quality.
+    </p>
+    <p>
+      If you email us directly at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>, we only use your
+      email address to reply to your inquiry.
+    </p>
+
+    <h2>2. Cookies &amp; Advertising Partners</h2>
+    <p>
+      We use minimal local storage (such as saving your light/dark theme preference). In addition,
+      third-party advertising partners—including Google AdSense—may use cookies or web beacons to serve
+      relevant ads based on your prior visits to this website or other websites on the internet.
+    </p>
+    <ul>
+      <li>
+        Google's use of advertising cookies enables it and its partners to serve ads based on your
+        visit to {SITE_TITLE} and/or other sites on the Internet.
+      </li>
+      <li>
+        You may opt out of personalized advertising at any time by visiting{' '}
+        <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">
+          Google Ads Settings
+        </a>{' '}
+        or{' '}
+        <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">
+          aboutads.info
+        </a>.
+      </li>
+    </ul>
+
+    <h2>3. Affiliate Links &amp; External Websites</h2>
+    <p>
+      Our articles contain links to third-party software websites, open-source repositories, and partner
+      services. Once you leave {SITE_TITLE}, we are not responsible for the privacy practices or content
+      of external websites. Please review their respective privacy policies.
+    </p>
+
+    <h2>4. Your Privacy Rights (GDPR &amp; CCPA)</h2>
+    <p>
+      Depending on your location, you may have the right to request access to, correction of, or
+      deletion of any personal data you have voluntarily provided to us. You can also disable cookies
+      through your individual browser settings at any time.
+    </p>
+
+    <h2>5. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy, please contact us at{' '}
+      <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+    </p>
+  </article>
+</BaseLayout>

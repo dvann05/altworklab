@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_URL, SITE_EMAIL } from '../consts';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description={`Terms of Use governing access to guides, code snippets, and content published on ${SITE_TITLE}.`}
+>
+  <article class="article-wrap prose">
+    <h1>Terms of Use</h1>
+    <p><em>Last updated: December 28, 2026</em></p>
+
+    <p>
+      By accessing and using <strong>{SITE_TITLE}</strong> (<a href={SITE_URL}>{SITE_URL}</a>), you
+      agree to be bound by these Terms of Use.
+    </p>
+
+    <h2>1. Intellectual Property</h2>
+    <p>
+      All original articles, comparison tables, graphics, and site design on {SITE_TITLE} are the
+      property of {SITE_TITLE} unless otherwise stated. You may link to our guides and quote brief
+      excerpts with clear attribution, but you may not republish full articles without written
+      permission.
+    </p>
+
+    <h2>2. Code &amp; Workflow Examples</h2>
+    <p>
+      Configuration snippets, prompts, and workflow examples published in our tutorials may be freely
+      adapted for your personal or commercial projects, provided you review and test them in your own
+      environment.
+    </p>
+
+    <h2>3. Third-Party Trademarks</h2>
+    <p>
+      Product names, logos, and trademarks mentioned in our reviews and comparisons belong to their
+      respective owners. Mention of a trademark does not imply endorsement or affiliation.
+    </p>
+
+    <h2>4. Changes to These Terms</h2>
+    <p>
+      We may update these Terms of Use occasionally to reflect changes in our publication or applicable
+      regulations. Continued use of the site indicates acceptance of the updated terms.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      For licensing or legal inquiries, contact <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES, SITE_TAGLINE, SITE_DESCRIPTION } from '../consts';
+import { formatDate, getPublishedArticles, getReadingTime } from '../utils/articles';
+
+const articles = await getPublishedArticles();
+const categoryMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
+
+const categoryCounts = Object.fromEntries(
+  CATEGORIES.map((c) => [c.slug, articles.filter((a) => a.data.category === c.slug).length])
+);
+---
+
+<BaseLayout description={SITE_DESCRIPTION} ogImage="/og/default.png">
+  <section class="hero">
+    <span class="hero-badge">Updated Daily</span>
+    <h1>{SITE_TAGLINE}</h1>
+    <p>
+      Actionable guides, honest tool comparisons, and free open-source replacements for expensive
+      SaaS subscriptions—built for creators, developers, and remote teams.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="/category/alternatives">Explore Free Alternatives</a>
+      <a class="btn-secondary" href="/search">Search All Guides</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="latest-heading">
+    <div class="section-head">
+      <h2 id="latest-heading">Latest Articles</h2>
+      <span style="font-size:0.88rem;color:var(--muted);">{articles.length} guides published</span>
+    </div>
+
+    <div class="grid">
+      {articles.map((article) => (
+        <article class="card">
+          <div>
+            <div class="card-meta">
+              <a class="pill" href={`/category/${article.data.category}`}>
+                {categoryMap[article.data.category]}
+              </a>
+              <time datetime={article.data.pubDate.toISOString()}>
+                {formatDate(article.data.pubDate)}
+              </time>
+              <span>• {getReadingTime(article)}</span>
+            </div>
+            <h3>
+              <a href={`/articles/${article.id}`}>{article.data.title}</a>
+            </h3>
+            <p>{article.data.description}</p>
+          </div>
+          <a class="card-footer" href={`/articles/${article.id}`}>Read guide →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top:3rem;" aria-labelledby="topics-heading">
+    <div class="section-head">
+      <h2 id="topics-heading">Browse by Topic</h2>
+    </div>
+    <div class="grid">
+      {CATEGORIES.map((cat) => (
+        <a class="card" href={`/category/${cat.slug}`} style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="card-meta">
+              <span class="pill">
+                {categoryCounts[cat.slug]} {categoryCounts[cat.slug] === 1 ? 'guide' : 'guides'}
+              </span>
+            </div>
+            <h3 style="margin-bottom:0.4rem;">{cat.name}</h3>
+            <p style="margin:0;">{cat.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="callout-banner" aria-label="Stay updated">
+    <div>
+      <h2>Follow Daily Guides Without Algorithms</h2>
+      <p>
+        Subscribe via RSS in Feedly, Inoreader, or your favorite reader to get every new AI workflow
+        and open-source software guide the moment it drops.
+      </p>
+    </div>
+    <a class="btn-primary" href="/rss.xml">Subscribe via RSS</a>
+  </section>
+</BaseLayout>

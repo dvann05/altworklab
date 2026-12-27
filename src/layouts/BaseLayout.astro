@@ -1,0 +1,251 @@
+---
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, CATEGORIES } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  pubDate?: Date;
+  updatedDate?: Date;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  canonical,
+  ogImage = '/og/default.png',
+  type = 'website',
+  noindex = false,
+  pubDate,
+  updatedDate,
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const cleanPath =
+  Astro.url.pathname.length > 1 && Astro.url.pathname.endsWith('/')
+    ? Astro.url.pathname.slice(0, -1)
+    : Astro.url.pathname;
+
+const canonicalUrl = canonical ?? new URL(cleanPath, siteBase).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteBase).toString();
+
+const fullTitle = title
+  ? `${title} | ${SITE_TITLE}`
+  : `${SITE_TITLE} — AI Tools, Workflows & Open-Source Alternatives`;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_TITLE,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_TITLE,
+      url: SITE_URL,
+      logo: `${SITE_URL}/favicon.svg`,
+    },
+  ],
+};
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} RSS Feed`} href="/rss.xml" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={SITE_TITLE} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd ?? defaultJsonLd)} />
+
+    <!-- Prevent dark-mode flash -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="26" height="26" />
+          <span>{SITE_TITLE}</span>
+        </a>
+
+        <div class="nav-wrap">
+          <nav class="nav" aria-label="Main navigation">
+            {CATEGORIES.map((cat) => (
+              <a
+                href={`/category/${cat.slug}`}
+                class={cleanPath === `/category/${cat.slug}` ? 'active' : ''}
+              >
+                {cat.name}
+              </a>
+            ))}
+          </nav>
+
+          <div class="header-actions">
+            <a class="icon-btn" href="/search" aria-label="Search articles">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <span>Search</span>
+              <span class="kbd">/</span>
+            </a>
+
+            <button
+              type="button"
+              class="icon-btn"
+              id="theme-toggle"
+              aria-label="Toggle dark mode"
+              title="Toggle light/dark mode"
+            >
+              <span id="theme-icon" aria-hidden="true">◐</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="/" style="margin-bottom:0.6rem;">
+              <img src="/favicon.svg" alt="" width="24" height="24" />
+              <span>{SITE_TITLE}</span>
+            </a>
+            <p style="margin:0.4rem 0 0;max-width:340px;">
+              Independent daily guides on AI tools, practical automation workflows, and free open-source alternatives to expensive software.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Topics</h3>
+            <ul class="footer-links">
+              {CATEGORIES.map((cat) => (
+                <li><a href={`/category/${cat.slug}`}>{cat.name}</a></li>
+              ))}
+              <li><a href="/search">Search All Guides</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Company &amp; Legal</h3>
+            <ul class="footer-links">
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/disclaimer">Affiliate Disclaimer</a></li>
+              <li><a href="/terms">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© {year} {SITE_TITLE}. All rights reserved.</span>
+          <div style="display:flex;gap:1rem;">
+            <a href="/rss.xml">RSS Feed</a>
+            <a href="/sitemap-index.xml">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+        function syncIcon() {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (icon) icon.textContent = isDark ? '☀' : '☾';
+        }
+        syncIcon();
+        btn?.addEventListener('click', () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (isDark) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+          }
+          syncIcon();
+        });
+
+        // Keyboard shortcut '/' opens Search page when not typing in an input
+        document.addEventListener('keydown', (e) => {
+          const tag = document.activeElement?.tagName;
+          if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.metaKey && !e.ctrlKey) {
+            if (window.location.pathname !== '/search') {
+              e.preventDefault();
+              window.location.href = '/search';
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

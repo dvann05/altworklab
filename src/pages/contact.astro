@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_EMAIL } from '../consts';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Get in touch with the ${SITE_TITLE} editorial team for tool submissions, corrections, or partnerships.`}
+>
+  <article class="article-wrap prose">
+    <h1>Contact {SITE_TITLE}</h1>
+    <p>
+      Have an open-source tool we should review, a workflow idea to share, or a correction for one of
+      our existing guides? We would love to hear from you.
+    </p>
+
+    <div class="card" style="margin:1.5rem 0;">
+      <h2 style="margin-top:0;font-size:1.2rem;">Editorial &amp; General Inquiries</h2>
+      <p style="margin-bottom:0.75rem;">
+        Email us directly and we typically respond within 1–2 business days:
+      </p>
+      <p style="margin:0;">
+        <strong>Email:</strong>{' '}
+        <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+      </p>
+    </div>
+
+    <h2>What You Can Reach Out For</h2>
+    <ul>
+      <li><strong>Submit an Open-Source / AI Tool:</strong> Share the repository URL, license, and what paid software it replaces.</li>
+      <li><strong>Article Corrections:</strong> If pricing, features, or benchmarks have changed, tell us so we can keep our guides accurate.</li>
+      <li><strong>Sponsorships &amp; Partnerships:</strong> Reach global builders, developers, and productivity-focused readers transparently.</li>
+    </ul>
+  </article>
+</BaseLayout>

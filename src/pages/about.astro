@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_EMAIL } from '../consts';
+---
+
+<BaseLayout
+  title="About"
+  description={`Learn about ${SITE_TITLE} — our mission to share practical AI workflows and free open-source software alternatives.`}
+>
+  <article class="article-wrap prose">
+    <h1>About {SITE_TITLE}</h1>
+    <p>
+      <strong>{SITE_TITLE}</strong> is an independent global publication built to help solo creators,
+      developers, and remote teams work faster without wasting hundreds of dollars every month on
+      overlapping SaaS subscriptions.
+    </p>
+
+    <h2>What We Publish</h2>
+    <ul>
+      <li><strong>AI Tools:</strong> Practical reviews and real-world setups for cloud and local AI utilities.</li>
+      <li><strong>Workflows:</strong> Step-by-step automation playbooks you can implement in minutes.</li>
+      <li><strong>Open-Source Alternatives:</strong> Vetted free and self-hostable replacements for expensive software.</li>
+      <li><strong>Comparisons:</strong> Honest, scannable head-to-head breakdowns with clear verdicts.</li>
+    </ul>
+
+    <h2>Our Editorial Standards</h2>
+    <p>
+      Every guide is designed to respect your time: a direct answer up top, a structured comparison
+      table, actionable steps, and honest trade-offs—never padded filler text. We clearly disclose any
+      affiliate links on our <a href="/disclaimer">Affiliate Disclaimer</a> page.
+    </p>
+
+    <h2>Get in Touch</h2>
+    <p>
+      Want to suggest an open-source tool or report an update? Visit our{' '}
+      <a href="/contact">Contact page</a> or email{' '}
+      <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+    </p>
+  </article>
+</BaseLayout>

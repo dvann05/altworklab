@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES, SITE_URL } from '../../consts';
+import { formatDate, getPublishedArticles, getReadingTime } from '../../utils/articles';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const allArticles = await getPublishedArticles();
+const articles = allArticles.filter((a) => a.data.category === category.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${category.name} — AltWorkLab`,
+  description: category.description,
+  url: `${SITE_URL}/category/${category.slug}`,
+};
+---
+
+<BaseLayout
+  title={category.name}
+  description={category.description}
+  ogImage={`/og/category/${category.slug}.png`}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>{category.name}</span>
+  </nav>
+
+  <section class="hero">
+    <span class="hero-badge">Topic</span>
+    <h1>{category.name}</h1>
+    <p>{category.description}</p>
+  </section>
+
+  {articles.length === 0 ? (
+    <p style="color:var(--muted);">No articles in this category yet. Check back soon!</p>
+  ) : (
+    <div class="grid">
+      {articles.map((article) => (
+        <article class="card">
+          <div>
+            <div class="card-meta">
+              <time datetime={article.data.pubDate.toISOString()}>
+                {formatDate(article.data.pubDate)}
+              </time>
+              <span>• {getReadingTime(article)}</span>
+            </div>
+            <h3>
+              <a href={`/articles/${article.id}`}>{article.data.title}</a>
+            </h3>
+            <p>{article.data.description}</p>
+          </div>
+          <a class="card-footer" href={`/articles/${article.id}`}>Read guide →</a>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE, SITE_EMAIL } from '../consts';
+---
+
+<BaseLayout
+  title="Affiliate & Editorial Disclaimer"
+  description={`Affiliate disclosure and editorial independence policy for ${SITE_TITLE}.`}
+>
+  <article class="article-wrap prose">
+    <h1>Affiliate &amp; Editorial Disclaimer</h1>
+    <p><em>Last updated: December 28, 2026</em></p>
+
+    <h2>1. Affiliate Disclosure (FTC Compliance)</h2>
+    <p>
+      To keep <strong>{SITE_TITLE}</strong> free and accessible to everyone, some articles include
+      affiliate links to software products, cloud hosting providers, or AI tools. If you click an
+      affiliate link and make a purchase or sign up for a paid plan, we may earn a small commission at
+      <strong>no extra cost to you</strong>.
+    </p>
+    <p>
+      Affiliate partnerships never influence our recommendations, ratings, or comparisons. We frequently
+      recommend completely free and open-source software that pays zero commission whenever it is the
+      better fit for readers.
+    </p>
+
+    <h2>2. Informational Purpose Only</h2>
+    <p>
+      All tutorials, software reviews, and automation workflows published on {SITE_TITLE} are provided
+      for general informational and educational purposes only. Software pricing, licenses, and features
+      change rapidly—always verify current pricing and licensing terms directly on the official vendor
+      or repository website before deploying tools in production.
+    </p>
+
+    <h2>3. No Liability</h2>
+    <p>
+      You are solely responsible for how you configure and use any third-party software, scripts, or
+      self-hosted services mentioned on this website. {SITE_TITLE} assumes no liability for data loss,
+      service interruptions, or costs incurred from third-party platforms.
+    </p>
+
+    <h2>4. Questions or Corrections</h2>
+    <p>
+      Spot an outdated feature or broken link? Let us know at{' '}
+      <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> and our editorial team will review and update
+      the article promptly.
+    </p>
+  </article>
+</BaseLayout>

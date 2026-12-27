@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../consts';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you are looking for could not be found on AltWorkLab."
+  noindex={true}
+>
+  <section class="hero" style="text-align:center;">
+    <span class="hero-badge">404 Error</span>
+    <h1>Page Not Found</h1>
+    <p style="margin:0 auto;">
+      The guide or page you requested may have moved or does not exist. Try searching our library or browsing a topic below.
+    </p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn-primary" href="/">Back to Home</a>
+      <a class="btn-secondary" href="/search">Search Guides</a>
+    </div>
+  </section>
+
+  <div class="grid">
+    {CATEGORIES.map((cat) => (
+      <a class="card" href={`/category/${cat.slug}`} style="text-decoration:none;color:inherit;">
+        <div>
+          <h3 style="margin-bottom:0.4rem;">{cat.name}</h3>
+          <p style="margin:0;">{cat.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
