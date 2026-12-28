@@ -130,6 +130,8 @@ const year = new Date().getFullYear();
         const stored = localStorage.getItem('theme');
         if (stored === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#111312');
         }
       })();
     </script>
@@ -236,6 +238,8 @@ const year = new Date().getFullYear();
         function syncIcon() {
           const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
           if (icon) icon.textContent = isDark ? '☀' : '☾';
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#111312' : '#1B5E42');
         }
         syncIcon();
         btn?.addEventListener('click', () => {

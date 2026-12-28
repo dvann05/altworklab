@@ -181,7 +181,7 @@ summary:focus-visible {
 .nav a {
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
@@ -219,7 +219,7 @@ summary:focus-visible {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.14s ease, background 0.14s ease;
@@ -257,7 +257,7 @@ main {
 
 .masthead h1 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0 0 0.85rem;
   font-size: clamp(2rem, 4.8vw, 3.1rem);
   line-height: 1.12;
@@ -293,7 +293,7 @@ main {
   padding: 0.58rem 1.05rem;
   border-radius: 6px;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   border: 1px solid var(--accent);
   transition: background 0.14s ease;
 }
@@ -307,7 +307,7 @@ main {
 
 .text-link {
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 4px;
@@ -338,7 +338,7 @@ main {
 
 .lead-story h2 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0 0 0.7rem;
   font-size: clamp(1.55rem, 3.2vw, 2.05rem);
   line-height: 1.2;
@@ -384,7 +384,7 @@ main {
 
 .lead-meta-val {
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Section Heading */
@@ -437,13 +437,13 @@ main {
 
 .topic-link {
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.83rem;
 }
 
 .article-row-body h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0 0 0.35rem;
   font-size: 1.28rem;
   line-height: 1.28;
@@ -562,7 +562,7 @@ main {
 
 .page-header h1 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0 0 0.5rem;
   font-size: clamp(1.75rem, 4vw, 2.45rem);
   line-height: 1.16;
@@ -617,7 +617,7 @@ main {
 
 .article-header h1 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   margin: 0 0 0.75rem;
   font-size: clamp(1.75rem, 4.4vw, 2.55rem);
   line-height: 1.15;
@@ -683,7 +683,7 @@ main {
 
 .prose h1 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(1.75rem, 4vw, 2.35rem);
   line-height: 1.18;
   margin: 0 0 1rem;
@@ -791,7 +791,7 @@ main {
   padding: 0.2rem 0.55rem;
   font-family: var(--font-sans);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(24, 26, 24, 0.86);
@@ -841,7 +841,7 @@ main {
   content: '+';
   font-size: 1.15rem;
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
@@ -952,7 +952,7 @@ main {
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 
