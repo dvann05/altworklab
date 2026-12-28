@@ -6,7 +6,7 @@ on:
     paths:
       - 'src/content/articles/**'
       - 'src/pages/**'
-      - 'public/e7a4b9c2d1f6483a9e5b2c8d4f1a6e3b.txt'
+      - 'public/92d2efe9b08e454bb1e4931e1a25760f.txt'
   workflow_dispatch:
     inputs:
       submit_all:
@@ -20,7 +20,7 @@ jobs:
     env:
       SITE_HOST: altworklab.web.id
       SITE_URL: https://altworklab.web.id
-      INDEXNOW_KEY: e7a4b9c2d1f6483a9e5b2c8d4f1a6e3b
+      INDEXNOW_KEY: 92d2efe9b08e454bb1e4931e1a25760f
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
