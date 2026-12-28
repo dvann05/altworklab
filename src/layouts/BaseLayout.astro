@@ -75,6 +75,7 @@ const defaultJsonLd = {
 
 const year = new Date().getFullYear();
 const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim();
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim();
 ---
 
 <!doctype html>
@@ -91,6 +92,14 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim();
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} RSS Feed`} href="/rss.xml" />
+    {adsenseClient && <meta name="google-adsense-account" content={adsenseClient} />}
+    {adsenseClient && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+        crossorigin="anonymous"
+      />
+    )}
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

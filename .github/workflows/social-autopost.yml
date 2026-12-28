@@ -29,6 +29,9 @@ jobs:
       - name: Detect new articles and share
         env:
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
@@ -47,7 +50,7 @@ jobs:
             if (process.env.MANUAL_PATH) return [process.env.MANUAL_PATH];
             try {
               const out = execSync("git diff --diff-filter=A --name-only HEAD~1 HEAD -- src/content/articles/*.md", { encoding: "utf8" });
-              return out.split("\n").map((s) => s.trim()).filter(Boolean);
+              return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
             } catch {
               return [];
             }
@@ -55,7 +58,7 @@ jobs:
 
           function parseFrontmatter(filePath) {
             const raw = fs.readFileSync(filePath, "utf8");
-            const match = raw.match(/^---\n([\s\S]*?)\n---/);
+            const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
             if (!match) return null;
             const fm = match[1];
             const getStr = (key) => {
@@ -72,6 +75,17 @@ jobs:
             };
           }
 
+          async function waitForLiveUrl(url) {
+            for (let i = 0; i < 8; i++) {
+              try {
+                const res = await fetch(url, { method: "HEAD" });
+                if (res.ok) return true;
+              } catch {}
+              await new Promise((r) => setTimeout(r, 10000));
+            }
+            return false;
+          }
+
           async function postToWebhook(article) {
             const url = process.env.SOCIAL_WEBHOOK_URL;
             if (!url) return false;
@@ -86,6 +100,37 @@ jobs:
               }),
             });
             console.log("Webhook status:", res.status);
+            return res.ok;
+          }
+
+          async function postToDiscord(article) {
+            const url = process.env.DISCORD_WEBHOOK_URL;
+            if (!url) return false;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                content: `**${article.title}**\n${article.description}\n${article.url}`,
+              }),
+            });
+            console.log("Discord status:", res.status);
+            return res.ok;
+          }
+
+          async function postToTelegram(article) {
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const chatId = process.env.TELEGRAM_CHAT_ID;
+            if (!token || !chatId) return false;
+            const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                chat_id: chatId,
+                text: `${article.title}\n\n${article.description}\n\n${article.url}`,
+                disable_web_page_preview: false,
+              }),
+            });
+            console.log("Telegram status:", res.status);
             return res.ok;
           }
 
@@ -128,14 +173,26 @@ jobs:
               console.log("No newly added articles to post.");
               return;
             }
+            const hasAnyChannel = Boolean(
+              process.env.SOCIAL_WEBHOOK_URL ||
+              process.env.DISCORD_WEBHOOK_URL ||
+              (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
+              (process.env.X_API_KEY && process.env.X_API_SECRET && process.env.X_ACCESS_TOKEN && process.env.X_ACCESS_SECRET)
+            );
             for (const f of files) {
               const article = parseFrontmatter(f);
               if (!article || !article.title) continue;
-              const sentWebhook = await postToWebhook(article);
-              const sentX = await postToX(article);
-              if (!sentWebhook && !sentX) {
-                console.log("Skipped posting (add SOCIAL_WEBHOOK_URL or X_* secrets in GitHub Settings):", article.url);
+              if (!hasAnyChannel) {
+                console.log("Skipped posting (configure SOCIAL_WEBHOOK_URL, DISCORD_WEBHOOK_URL, TELEGRAM_*, or X_* secrets in GitHub Settings):", article.url);
+                continue;
               }
+              await waitForLiveUrl(article.url);
+              await Promise.allSettled([
+                postToWebhook(article),
+                postToDiscord(article),
+                postToTelegram(article),
+                postToX(article),
+              ]);
             }
           })();
           '
