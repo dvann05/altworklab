@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'src/content/articles/*.md'
+  schedule:
+    - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       article_path:
-        description: 'Optional relative path to article (e.g. src/content/articles/n8n-vs-zapier-vs-make.md)'
+        description: 'Opsional: tempel link artikel (https://altworklab.web.id/articles/...) atau kosongkan untuk auto-pilih 1 artikel yang belum terbit di Dev.to'
         required: false
         default: ''
 
@@ -38,6 +40,7 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           MANUAL_PATH: ${{ github.event.inputs.article_path }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           node -e '
           const fs = require("node:fs");
@@ -46,9 +49,64 @@ jobs:
           const { execSync } = require("node:child_process");
 
           const SITE_URL = "https://altworklab.web.id";
+          const ARTICLES_DIR = "src/content/articles";
 
-          function getTargetFiles() {
-            if (process.env.MANUAL_PATH) return [process.env.MANUAL_PATH];
+          function normalizeManualInput(input) {
+            const raw = input.trim();
+            if (!raw) return null;
+            if (raw.startsWith("src/content/articles/") && raw.endsWith(".md")) return raw;
+            const urlMatch = raw.match(/\/articles\/([a-z0-9-]+)\/?$/i);
+            const slug = urlMatch ? urlMatch[1] : raw.replace(/\.md$/i, "").replace(/^\/+|\/+$/g, "");
+            const candidate = `${ARTICLES_DIR}/${slug}.md`;
+            return fs.existsSync(candidate) ? candidate : null;
+          }
+
+          async function fetchDevToCanonicalUrls() {
+            const apiKey = process.env.DEVTO_API_KEY;
+            if (!apiKey) return new Set();
+            try {
+              const res = await fetch("https://dev.to/api/articles/me/all?per_page=100", {
+                headers: {
+                  "api-key": apiKey,
+                  Accept: "application/vnd.forem.api-v1+json",
+                },
+              });
+              if (!res.ok) return new Set();
+              const list = await res.json();
+              return new Set((Array.isArray(list) ? list : []).map((a) => a.canonical_url).filter(Boolean));
+            } catch {
+              return new Set();
+            }
+          }
+
+          async function getTargetFiles(publishedCanonicals) {
+            const manualInput = (process.env.MANUAL_PATH || "").trim();
+            if (manualInput) {
+              const resolved = normalizeManualInput(manualInput);
+              if (!resolved) {
+                console.error("Artikel tidak ditemukan untuk input:", manualInput);
+                process.exit(1);
+              }
+              return [resolved];
+            }
+
+            if (process.env.EVENT_NAME === "schedule" || process.env.EVENT_NAME === "workflow_dispatch") {
+              const allFiles = fs.readdirSync(ARTICLES_DIR)
+                .filter((f) => f.endsWith(".md"))
+                .sort()
+                .map((f) => `${ARTICLES_DIR}/${f}`);
+              for (const f of allFiles) {
+                const slug = path.basename(f, ".md");
+                const canonical = `${SITE_URL}/articles/${slug}`;
+                if (!publishedCanonicals.has(canonical)) {
+                  console.log("Auto-picked next unpublished article:", f);
+                  return [f];
+                }
+              }
+              console.log("All articles are already published on Dev.to.");
+              return [];
+            }
+
             try {
               const out = execSync("git diff --diff-filter=A --name-only HEAD~1 HEAD -- src/content/articles/*.md", { encoding: "utf8" });
               return out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
@@ -108,7 +166,7 @@ jobs:
             return false;
           }
 
-          async function postToDevTo(article) {
+          async function postToDevTo(article, publishedCanonicals) {
             const apiKey = process.env.DEVTO_API_KEY;
             if (!apiKey) return false;
 
@@ -118,17 +176,9 @@ jobs:
               Accept: "application/vnd.forem.api-v1+json",
             };
 
-            try {
-              const existingRes = await fetch("https://dev.to/api/articles/me/all?per_page=100", { headers });
-              if (existingRes.ok) {
-                const existing = await existingRes.json();
-                if (Array.isArray(existing) && existing.some((a) => a.canonical_url === article.url)) {
-                  console.log("Dev.to skipped (already published):", article.url);
-                  return true;
-                }
-              }
-            } catch (err) {
-              console.warn("Dev.to duplicate check warning:", err.message);
+            if (publishedCanonicals.has(article.url)) {
+              console.log("Dev.to skipped (already published):", article.url);
+              return true;
             }
 
             const res = await fetch("https://dev.to/api/articles", {
@@ -233,9 +283,10 @@ jobs:
           }
 
           (async () => {
-            const files = getTargetFiles();
+            const publishedCanonicals = await fetchDevToCanonicalUrls();
+            const files = await getTargetFiles(publishedCanonicals);
             if (files.length === 0) {
-              console.log("No newly added articles to post.");
+              console.log("No articles to post.");
               return;
             }
             const hasAnyChannel = Boolean(
@@ -254,7 +305,7 @@ jobs:
               }
               await waitForLiveUrl(article.url);
               await Promise.allSettled([
-                postToDevTo(article),
+                postToDevTo(article, publishedCanonicals),
                 postToWebhook(article),
                 postToDiscord(article),
                 postToTelegram(article),
