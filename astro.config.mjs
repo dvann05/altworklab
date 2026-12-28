@@ -9,6 +9,7 @@ export default defineConfig({
       lastmod: new Date(),
       filter: (page) =>
         !page.endsWith('/search') &&
+        !page.endsWith('/feed') &&
         !page.endsWith('/404') &&
         !page.includes('/tags/'),
     }),

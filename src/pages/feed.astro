@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES, SITE_TITLE, SITE_URL } from '../consts';
+import { formatDate, getPublishedArticles, getReadingTime } from '../utils/articles';
+
+const articles = await getPublishedArticles();
+const categoryMap = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.name]));
+const feedUrl = `${SITE_URL}/rss.xml`;
+---
+
+<BaseLayout
+  title="RSS Feed"
+  description={`Follow ${SITE_TITLE} in your favorite RSS reader without algorithms or email popups.`}
+  noindex={true}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>RSS Feed</span>
+  </nav>
+
+  <header class="page-header">
+    <h1>Follow via RSS</h1>
+    <p>
+      Copy the feed address below into NetNewsWire, Feedly, Inoreader, Thunderbird, or any RSS
+      reader to receive new guides as soon as they publish.
+    </p>
+  </header>
+
+  <section class="author-box" style="margin:0 0 2.25rem;" aria-label="RSS feed URL">
+    <h2 style="margin:0 0 0.5rem;font-size:1.05rem;font-family:var(--font-sans);">Feed address</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+      <code
+        id="rss-url-text"
+        style="padding:0.48rem 0.75rem;background:var(--bg);border:1px solid var(--border-strong);border-radius:6px;font-family:var(--font-mono);font-size:0.88rem;color:var(--text);word-break:break-all;"
+      >
+        {feedUrl}
+      </code>
+      <button type="button" class="btn-primary" id="copy-rss-btn" data-url={feedUrl}>
+        Copy RSS URL
+      </button>
+      <a class="icon-btn" href="/rss.xml">View raw XML</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="feed-latest-heading">
+    <div class="section-head">
+      <h2 id="feed-latest-heading">Included in this feed</h2>
+      <span class="section-count">{articles.length} guides</span>
+    </div>
+
+    <div class="article-list">
+      {articles.map((article) => (
+        <article class="article-row">
+          <div class="article-row-meta">
+            <time datetime={article.data.pubDate.toISOString()}>
+              {formatDate(article.data.pubDate)}
+            </time>
+            <a class="topic-link" href={`/category/${article.data.category}`}>
+              {categoryMap[article.data.category]}
+            </a>
+            <span>{getReadingTime(article)}</span>
+          </div>
+          <div class="article-row-body">
+            <h3>
+              <a href={`/articles/${article.id}`}>{article.data.title}</a>
+            </h3>
+            <p>{article.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const btn = document.getElementById('copy-rss-btn');
+      btn?.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-url') || '';
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = 'Copy RSS URL';
+          }, 1800);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
