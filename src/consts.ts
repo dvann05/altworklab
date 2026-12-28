@@ -6,6 +6,21 @@ export const SITE_URL = 'https://altworklab.web.id';
 export const SITE_EMAIL = 'hello@altworklab.web.id';
 export const SITE_AUTHOR = 'AltWorkLab Editorial';
 
+export const SOCIAL_LINKS = [
+  {
+    name: 'Bluesky',
+    handle: '@altworklab.web.id',
+    url: 'https://bsky.app/profile/altworklab.web.id',
+  },
+  {
+    name: 'DEV Community',
+    handle: 'dev.to/altworklab',
+    url: 'https://dev.to/altworklab',
+  },
+] as const;
+
+export const SAME_AS_URLS = SOCIAL_LINKS.map((link) => link.url);
+
 export const CATEGORIES = [
   {
     slug: 'ai-tools',

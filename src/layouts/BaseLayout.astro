@@ -5,7 +5,7 @@ import '@fontsource/source-sans-3/latin-400.css';
 import '@fontsource/source-sans-3/latin-600.css';
 import '@fontsource/source-sans-3/latin-700.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, CATEGORIES } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, CATEGORIES, SOCIAL_LINKS, SAME_AS_URLS } from '../consts';
 
 interface Props {
   title?: string;
@@ -69,6 +69,7 @@ const defaultJsonLd = {
         width: 512,
         height: 512,
       },
+      sameAs: SAME_AS_URLS,
     },
   ],
 };
@@ -233,7 +234,12 @@ const adsenseClient =
 
         <div class="footer-bottom">
           <span>© {year} {SITE_TITLE}. All rights reserved.</span>
-          <div style="display:flex;gap:1rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            {SOCIAL_LINKS.map((social) => (
+              <a href={social.url} target="_blank" rel="me noopener noreferrer">
+                {social.name}
+              </a>
+            ))}
             <a href="/feed">RSS Feed</a>
             <a href="/sitemap-index.xml">Sitemap</a>
           </div>

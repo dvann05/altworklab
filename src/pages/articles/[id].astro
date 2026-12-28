@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE_TITLE, SITE_URL } from '../../consts';
+import { SITE_TITLE, SITE_URL, SAME_AS_URLS } from '../../consts';
 import {
   formatDate,
   getCategoryBySlug,
@@ -53,6 +53,7 @@ const graph: Record<string, unknown>[] = [
         width: 512,
         height: 512,
       },
+      sameAs: SAME_AS_URLS,
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   },

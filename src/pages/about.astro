@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_TITLE, SITE_EMAIL } from '../consts';
+import { SITE_TITLE, SITE_EMAIL, SOCIAL_LINKS } from '../consts';
 ---
 
 <BaseLayout
@@ -29,6 +29,21 @@ import { SITE_TITLE, SITE_EMAIL } from '../consts';
       table, actionable steps, and honest trade-offs—never padded filler text. We clearly disclose any
       affiliate links on our <a href="/disclaimer">Affiliate Disclaimer</a> page.
     </p>
+
+    <h2>Follow {SITE_TITLE}</h2>
+    <p>
+      Read new field guides via our <a href="/feed">RSS feed</a> or follow our official profiles:
+    </p>
+    <ul>
+      {SOCIAL_LINKS.map((social) => (
+        <li>
+          <strong>{social.name}:</strong>{' '}
+          <a href={social.url} target="_blank" rel="me noopener noreferrer">
+            {social.handle}
+          </a>
+        </li>
+      ))}
+    </ul>
 
     <h2>Get in Touch</h2>
     <p>

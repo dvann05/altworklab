@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_TITLE, SITE_EMAIL } from '../consts';
+import { SITE_TITLE, SITE_EMAIL, SOCIAL_LINKS } from '../consts';
 ---
 
 <BaseLayout
@@ -19,9 +19,20 @@ import { SITE_TITLE, SITE_EMAIL } from '../consts';
       <p style="margin-bottom:0.75rem;">
         Email us directly and we typically respond within 1–2 business days:
       </p>
-      <p style="margin:0;">
+      <p style="margin:0 0 0.5rem;">
         <strong>Email:</strong>{' '}
         <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+      </p>
+      <p style="margin:0;">
+        <strong>Official Profiles:</strong>{' '}
+        {SOCIAL_LINKS.map((social, idx) => (
+          <>
+            <a href={social.url} target="_blank" rel="me noopener noreferrer">
+              {social.name} ({social.handle})
+            </a>
+            {idx < SOCIAL_LINKS.length - 1 ? ' · ' : ''}
+          </>
+        ))}
       </p>
     </div>
 
