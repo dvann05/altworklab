@@ -1,5 +1,5 @@
 ---
-title: "Cursor vs Windsurf vs Continue: Which AI Code Editor Fits Your Workflow?"
+title: "Cursor vs Windsurf vs Continue: AI Code Editors Compared"
 description: "Compare Cursor, Windsurf, and Continue across pricing, multi-file edits, local model support, and privacy to pick the right AI coding setup."
 pubDate: 2026-12-28
 category: "comparisons"
