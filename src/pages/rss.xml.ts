@@ -10,12 +10,14 @@ export async function GET(context: APIContext) {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     site: context.site ?? SITE_URL,
+    stylesheet: '/rss.xsl',
+    trailingSlash: false,
     items: articles.map((article) => ({
       title: article.data.title,
       pubDate: article.data.pubDate,
       description: article.data.description,
       link: `/articles/${article.id}`,
-      categories: [article.data.category, ...article.data.tags],
+      categories: Array.from(new Set([article.data.category, ...article.data.tags])),
     })),
   });
 }
