@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().max(65),
     description: z.string().max(170),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

@@ -1,5 +1,5 @@
 ---
-title: "Open WebUI vs AnythingLLM vs LibreChat: Best Self-Hosted AI Chat UI"
+title: "Open WebUI vs AnythingLLM vs LibreChat: Best Local AI UI"
 description: "Compare Open WebUI, AnythingLLM, and LibreChat across Ollama support, document RAG, multi-user auth, and API flexibility."
 pubDate: 2026-12-27
 category: "ai-tools"

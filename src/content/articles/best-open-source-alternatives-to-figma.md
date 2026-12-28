@@ -1,5 +1,5 @@
 ---
-title: "4 Best Free Open-Source Alternatives to Figma for UI and Product Design"
+title: "4 Best Free Open-Source Alternatives to Figma for UI Design"
 description: "Compare Penpot, Inkscape, Lunacy, and Quant-UX to design interfaces, wireframes, and prototypes without Figma's rising per-editor seats."
 pubDate: 2026-12-27
 category: "alternatives"

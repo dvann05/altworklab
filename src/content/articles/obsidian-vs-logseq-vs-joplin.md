@@ -1,5 +1,5 @@
 ---
-title: "Obsidian vs Logseq vs Joplin: Best Markdown Note-Taking App Compared"
+title: "Obsidian vs Logseq vs Joplin: Best Markdown Notes App"
 description: "Compare Obsidian, Logseq, and Joplin across open-source licensing, sync costs, offline speed, and workflow style to choose your Markdown note app."
 pubDate: 2026-12-25
 category: "comparisons"

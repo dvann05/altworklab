@@ -1,5 +1,5 @@
 ---
-title: "How to Build a Private Local RAG Knowledge Base for Your PDFs and Notes"
+title: "How to Build a Private Local RAG Knowledge Base for PDFs"
 description: "Set up a 100% offline local RAG system using Ollama and AnythingLLM or Open WebUI to search and summarize your PDFs and Markdown notes."
 pubDate: 2026-12-26
 category: "workflows"

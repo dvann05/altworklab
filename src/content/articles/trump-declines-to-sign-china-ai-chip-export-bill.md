@@ -1,5 +1,5 @@
 ---
-title: "Trump Declines to Sign China AI Chip Export Bill: What It Means for AI"
+title: "Trump Declines to Sign China AI Chip Export Bill: AI Impact"
 description: "Donald Trump declined to sign—or veto—the Export Controls Modernization Act of 2026. Learn why it still becomes law and how it affects AI chips."
 pubDate: 2026-12-28
 category: "ai-tools"

@@ -1,5 +1,5 @@
 ---
-title: "5 Best Free Open-Source Alternatives to Airtable (Self-Hosted & Fast)"
+title: "5 Best Free Open-Source Alternatives to Airtable (Self-Hosted)"
 description: "Compare NocoDB, Baserow, Teable, Directus, and Grist to replace Airtable's per-seat pricing and row limits with free open-source databases."
 pubDate: 2026-12-28
 category: "alternatives"
