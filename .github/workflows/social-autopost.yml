@@ -1,0 +1,141 @@
+name: Auto-Post New Articles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/*.md'
+  workflow_dispatch:
+    inputs:
+      article_path:
+        description: 'Optional relative path to article (e.g. src/content/articles/n8n-vs-zapier-vs-make.md)'
+        required: false
+        default: ''
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Detect new articles and share
+        env:
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          MANUAL_PATH: ${{ github.event.inputs.article_path }}
+        run: |
+          node -e '
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const crypto = require("node:crypto");
+          const { execSync } = require("node:child_process");
+
+          const SITE_URL = "https://altworklab.web.id";
+
+          function getTargetFiles() {
+            if (process.env.MANUAL_PATH) return [process.env.MANUAL_PATH];
+            try {
+              const out = execSync("git diff --diff-filter=A --name-only HEAD~1 HEAD -- src/content/articles/*.md", { encoding: "utf8" });
+              return out.split("\n").map((s) => s.trim()).filter(Boolean);
+            } catch {
+              return [];
+            }
+          }
+
+          function parseFrontmatter(filePath) {
+            const raw = fs.readFileSync(filePath, "utf8");
+            const match = raw.match(/^---\n([\s\S]*?)\n---/);
+            if (!match) return null;
+            const fm = match[1];
+            const getStr = (key) => {
+              const m = fm.match(new RegExp("^" + key + ":\\s*(.+)$", "m"));
+              return m ? m[1].trim().replace(/^["'\'']|["'\'']$/g, "") : "";
+            };
+            const draft = /^draft:\s*true$/m.test(fm);
+            if (draft) return null;
+            const slug = path.basename(filePath, ".md");
+            return {
+              title: getStr("title"),
+              description: getStr("description"),
+              url: `${SITE_URL}/articles/${slug}`,
+            };
+          }
+
+          async function postToWebhook(article) {
+            const url = process.env.SOCIAL_WEBHOOK_URL;
+            if (!url) return false;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                title: article.title,
+                description: article.description,
+                url: article.url,
+                text: `${article.title}\n\n${article.description}\n\n${article.url}`,
+              }),
+            });
+            console.log("Webhook status:", res.status);
+            return res.ok;
+          }
+
+          async function postToX(article) {
+            const { X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET } = process.env;
+            if (!X_API_KEY || !X_API_SECRET || !X_ACCESS_TOKEN || !X_ACCESS_SECRET) return false;
+
+            const endpoint = "https://api.x.com/2/tweets";
+            const oauthParams = {
+              oauth_consumer_key: X_API_KEY,
+              oauth_nonce: crypto.randomBytes(16).toString("hex"),
+              oauth_signature_method: "HMAC-SHA1",
+              oauth_timestamp: Math.floor(Date.now() / 1000).toString(),
+              oauth_token: X_ACCESS_TOKEN,
+              oauth_version: "1.0",
+            };
+            const enc = (s) => encodeURIComponent(s).replace(/[!\x27()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+            const paramStr = Object.keys(oauthParams).sort().map((k) => `${enc(k)}=${enc(oauthParams[k])}`).join("&");
+            const baseStr = `POST&${enc(endpoint)}&${enc(paramStr)}`;
+            const signKey = `${enc(X_API_SECRET)}&${enc(X_ACCESS_SECRET)}`;
+            oauthParams.oauth_signature = crypto.createHmac("sha1", signKey).update(baseStr).digest("base64");
+            const authHeader = "OAuth " + Object.keys(oauthParams).sort().map((k) => `${enc(k)}="${enc(oauthParams[k])}"`).join(", ");
+
+            const text = `${article.title}\n\n${article.url}`.slice(0, 280);
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                Authorization: authHeader,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ text }),
+            });
+            console.log("X API status:", res.status);
+            return res.ok;
+          }
+
+          (async () => {
+            const files = getTargetFiles();
+            if (files.length === 0) {
+              console.log("No newly added articles to post.");
+              return;
+            }
+            for (const f of files) {
+              const article = parseFrontmatter(f);
+              if (!article || !article.title) continue;
+              const sentWebhook = await postToWebhook(article);
+              const sentX = await postToX(article);
+              if (!sentWebhook && !sentX) {
+                console.log("Skipped posting (add SOCIAL_WEBHOOK_URL or X_* secrets in GitHub Settings):", article.url);
+              }
+            }
+          })();
+          '
