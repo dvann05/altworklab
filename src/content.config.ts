@@ -5,7 +5,7 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({
     title: z.string().max(65),
-    description: z.string().max(170),
+    description: z.string().min(120).max(165),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['ai-tools', 'workflows', 'alternatives', 'comparisons']),

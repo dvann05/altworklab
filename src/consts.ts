@@ -25,22 +25,26 @@ export const CATEGORIES = [
   {
     slug: 'ai-tools',
     name: 'AI Tools',
-    description: 'Hands-on notes on local models, coding assistants, and everyday AI utilities.',
+    description:
+      'Hands-on field guides covering local AI models, free coding assistants, self-hosted chat UIs, and practical AI utilities you can run privately.',
   },
   {
     slug: 'workflows',
     name: 'Workflows',
-    description: 'Reproducible automation setups for research, notes, and solo operations.',
+    description:
+      'Step-by-step reproducible automation workflows for private AI research, local meeting notes, RAG knowledge bases, and self-hosted solo operations.',
   },
   {
     slug: 'alternatives',
     name: 'Open-Source Alternatives',
-    description: 'Free and self-hostable tools tested as drop-in replacements for paid SaaS.',
+    description:
+      'Free, open-source, and self-hostable software tested as practical drop-in replacements for expensive paid SaaS tools across notes, design, and work.',
   },
   {
     slug: 'comparisons',
     name: 'Comparisons',
-    description: 'Side-by-side tradeoffs to help you pick a tool and move on.',
+    description:
+      'Honest side-by-side software comparisons breaking down pricing, privacy, local support, and real tradeoffs so you can pick the right tool fast.',
   },
 ] as const;
 
