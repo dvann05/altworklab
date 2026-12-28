@@ -1,0 +1,115 @@
+name: IndexNow Auto-Ping (Bing, ChatGPT & Copilot)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+      - 'src/pages/**'
+      - 'public/e7a4b9c2d1f6483a9e5b2c8d4f1a6e3b.txt'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: 'Submit all URLs from sitemap-0.xml'
+        type: boolean
+        default: true
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    env:
+      SITE_HOST: altworklab.web.id
+      SITE_URL: https://altworklab.web.id
+      INDEXNOW_KEY: e7a4b9c2d1f6483a9e5b2c8d4f1a6e3b
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Wait for Vercel deployment & key file
+        run: |
+          echo "Waiting 45s for Vercel build and CDN propagation..."
+          sleep 45
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "${SITE_URL}/${INDEXNOW_KEY}.txt")
+            if [ "$code" = "200" ]; then
+              echo "IndexNow key file is live (HTTP 200)."
+              break
+            fi
+            echo "Attempt $i: key file returned HTTP $code, waiting 10s..."
+            sleep 10
+          done
+
+      - name: Collect URLs and notify IndexNow
+        run: |
+          node -e '
+            const { execSync } = require("child_process");
+
+            async function main() {
+              const host = process.env.SITE_HOST;
+              const siteUrl = process.env.SITE_URL;
+              const key = process.env.INDEXNOW_KEY;
+              const eventName = "${{ github.event_name }}";
+              const submitAll = "${{ inputs.submit_all }}" === "true";
+
+              let urls = new Set();
+
+              if (eventName === "workflow_dispatch" && submitAll) {
+                const smRes = await fetch(`${siteUrl}/sitemap-0.xml`);
+                const xml = await smRes.text();
+                for (const m of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
+                  urls.add(m[1]);
+                }
+              } else {
+                const diff = execSync("git diff --name-only HEAD~1 HEAD", { encoding: "utf8" })
+                  .split(/\r?\n/)
+                  .filter(Boolean);
+
+                for (const file of diff) {
+                  if (file.startsWith("src/content/articles/") && file.endsWith(".md")) {
+                    const slug = file.replace("src/content/articles/", "").replace(/\.md$/, "");
+                    urls.add(`${siteUrl}/articles/${slug}`);
+                  }
+                }
+
+                // Always include homepage & sitemap-derived URLs if key file was just added
+                if (diff.includes(`public/${key}.txt`) || urls.size === 0) {
+                  const smRes = await fetch(`${siteUrl}/sitemap-0.xml`);
+                  const xml = await smRes.text();
+                  for (const m of xml.matchAll(/<loc>(.*?)<\/loc>/g)) {
+                    urls.add(m[1]);
+                  }
+                } else {
+                  urls.add(`${siteUrl}/`);
+                }
+              }
+
+              const urlList = Array.from(urls);
+              console.log(`Submitting ${urlList.length} URL(s) to IndexNow:`, urlList);
+
+              const payload = {
+                host,
+                key,
+                keyLocation: `${siteUrl}/${key}.txt`,
+                urlList,
+              };
+
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify(payload),
+              });
+
+              const body = await res.text();
+              console.log(`IndexNow response: HTTP ${res.status}`, body || "(empty body)");
+              if (res.status !== 200 && res.status !== 202) {
+                process.exit(1);
+              }
+            }
+
+            main().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
