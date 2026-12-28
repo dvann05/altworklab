@@ -74,7 +74,8 @@ const defaultJsonLd = {
 };
 
 const year = new Date().getFullYear();
-const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim();
+const cfAnalyticsToken =
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim() || '051982a5922f46e38a4e82c6566923f2';
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim();
 ---
 
@@ -276,7 +277,8 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim();
 
     {cfAnalyticsToken && (
       <script
-        defer
+        is:inline
+        type="module"
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
       />
