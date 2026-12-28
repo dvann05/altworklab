@@ -31,6 +31,8 @@ jobs:
       - name: Detect new articles and share
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -201,6 +203,81 @@ jobs:
             return res.ok;
           }
 
+          async function postToBluesky(article) {
+            const handle = (process.env.BLUESKY_HANDLE || "").trim().replace(/^@/, "");
+            const password = (process.env.BLUESKY_APP_PASSWORD || "").trim();
+            if (!handle || !password) return false;
+
+            const sessionRes = await fetch("https://bsky.social/xrpc/com.atproto.server.createSession", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ identifier: handle, password }),
+            });
+            if (!sessionRes.ok) {
+              console.log("Bluesky login failed:", sessionRes.status, (await sessionRes.text()).slice(0, 200));
+              return false;
+            }
+            const { accessJwt, did } = await sessionRes.json();
+
+            let thumb;
+            try {
+              const imgRes = await fetch(article.ogImage);
+              if (imgRes.ok) {
+                const imgBuf = Buffer.from(await imgRes.arrayBuffer());
+                const blobRes = await fetch("https://bsky.social/xrpc/com.atproto.repo.uploadBlob", {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${accessJwt}`,
+                    "Content-Type": "image/png",
+                  },
+                  body: imgBuf,
+                });
+                if (blobRes.ok) {
+                  const blobJson = await blobRes.json();
+                  thumb = blobJson.blob;
+                }
+              }
+            } catch (err) {
+              console.warn("Bluesky thumb upload skipped:", err.message);
+            }
+
+            const hashtags = article.tags.slice(0, 3).map((t) => `#${t}`).join(" ");
+            const rawText = `${article.title}\n\n${article.description}\n\n${hashtags}`.trim();
+            const text = rawText.length > 295 ? `${rawText.slice(0, 292)}...` : rawText;
+
+            const external = {
+              uri: article.url,
+              title: article.title,
+              description: article.description,
+            };
+            if (thumb) external.thumb = thumb;
+
+            const postRes = await fetch("https://bsky.social/xrpc/com.atproto.repo.createRecord", {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${accessJwt}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                repo: did,
+                collection: "app.bsky.feed.post",
+                record: {
+                  $type: "app.bsky.feed.post",
+                  text,
+                  langs: ["en"],
+                  createdAt: new Date().toISOString(),
+                  embed: {
+                    $type: "app.bsky.embed.external",
+                    external,
+                  },
+                },
+              }),
+            });
+            const postBody = await postRes.text();
+            console.log("Bluesky status:", postRes.status, postRes.ok ? "(posted)" : postBody.slice(0, 200));
+            return postRes.ok;
+          }
+
           async function postToWebhook(article) {
             const url = process.env.SOCIAL_WEBHOOK_URL;
             if (!url) return false;
@@ -291,6 +368,7 @@ jobs:
             }
             const hasAnyChannel = Boolean(
               process.env.DEVTO_API_KEY ||
+              (process.env.BLUESKY_HANDLE && process.env.BLUESKY_APP_PASSWORD) ||
               process.env.SOCIAL_WEBHOOK_URL ||
               process.env.DISCORD_WEBHOOK_URL ||
               (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
@@ -300,12 +378,13 @@ jobs:
               const article = parseFrontmatter(f);
               if (!article || !article.title) continue;
               if (!hasAnyChannel) {
-                console.log("Skipped posting (configure DEVTO_API_KEY, SOCIAL_WEBHOOK_URL, DISCORD_WEBHOOK_URL, TELEGRAM_*, or X_* secrets in GitHub Settings):", article.url);
+                console.log("Skipped posting (configure DEVTO_API_KEY, BLUESKY_*, SOCIAL_WEBHOOK_URL, DISCORD_WEBHOOK_URL, TELEGRAM_*, or X_* secrets in GitHub Settings):", article.url);
                 continue;
               }
               await waitForLiveUrl(article.url);
               await Promise.allSettled([
                 postToDevTo(article, publishedCanonicals),
+                postToBluesky(article),
                 postToWebhook(article),
                 postToDiscord(article),
                 postToTelegram(article),
