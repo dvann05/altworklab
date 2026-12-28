@@ -33,31 +33,29 @@ const jsonLd = {
     <a href="/">Home</a> / <span>{category.name}</span>
   </nav>
 
-  <section class="hero">
-    <span class="hero-badge">Topic</span>
+  <header class="page-header">
     <h1>{category.name}</h1>
     <p>{category.description}</p>
-  </section>
+  </header>
 
   {articles.length === 0 ? (
-    <p style="color:var(--muted);">No articles in this category yet. Check back soon!</p>
+    <p style="color:var(--muted);">No guides published under this topic yet.</p>
   ) : (
-    <div class="grid">
+    <div class="article-list">
       {articles.map((article) => (
-        <article class="card">
-          <div>
-            <div class="card-meta">
-              <time datetime={article.data.pubDate.toISOString()}>
-                {formatDate(article.data.pubDate)}
-              </time>
-              <span>• {getReadingTime(article)}</span>
-            </div>
+        <article class="article-row">
+          <div class="article-row-meta">
+            <time datetime={article.data.pubDate.toISOString()}>
+              {formatDate(article.data.pubDate)}
+            </time>
+            <span>{getReadingTime(article)}</span>
+          </div>
+          <div class="article-row-body">
             <h3>
               <a href={`/articles/${article.id}`}>{article.data.title}</a>
             </h3>
             <p>{article.data.description}</p>
           </div>
-          <a class="card-footer" href={`/articles/${article.id}`}>Read guide →</a>
         </article>
       ))}
     </div>

@@ -8,11 +8,10 @@ import { CATEGORIES, SITE_TITLE } from '../consts';
   description={`Search all AI tool guides, automation workflows, comparisons, and free open-source alternatives on ${SITE_TITLE}.`}
   noindex={true}
 >
-  <section class="hero" style="margin-bottom:1.75rem;">
-    <span class="hero-badge">Instant Search</span>
-    <h1>Search {SITE_TITLE}</h1>
-    <p>Find AI tools, open-source software replacements, workflows, and head-to-head comparisons instantly.</p>
-  </section>
+  <header class="page-header">
+    <h1>Search the archive</h1>
+    <p>Filter guides by tool name, workflow, or topic.</p>
+  </header>
 
   <div class="search-box">
     <label for="search-input" class="skip-link">Search articles</label>
@@ -20,7 +19,7 @@ import { CATEGORIES, SITE_TITLE } from '../consts';
       id="search-input"
       class="search-input"
       type="search"
-      placeholder="Try 'Notion', 'n8n', 'local AI', 'workflow'..."
+      placeholder="Search by tool or topic (e.g. Notion, n8n, Ollama)..."
       autocomplete="off"
       autofocus
     />
@@ -33,11 +32,11 @@ import { CATEGORIES, SITE_TITLE } from '../consts';
     ))}
   </div>
 
-  <p id="search-status" style="font-size:0.9rem;color:var(--muted);margin:0 0 1.25rem;" aria-live="polite">
+  <p id="search-status" style="font-size:0.88rem;color:var(--muted);margin:0 0 0.75rem;" aria-live="polite">
     Loading guides...
   </p>
 
-  <div id="search-results" class="grid"></div>
+  <div id="search-results" class="article-list"></div>
 
   <script is:inline>
     (async function () {
@@ -93,24 +92,23 @@ import { CATEGORIES, SITE_TITLE } from '../consts';
 
         if (filtered.length === 0) {
           resultsEl.innerHTML =
-            '<div class="card" style="grid-column:1/-1;"><p style="margin:0;">No matching guides found. Try a broader keyword or switch to All Topics.</p></div>';
+            '<p style="color:var(--muted);padding:1.25rem 0;">No matching guides found. Try a shorter keyword or switch to All Topics.</p>';
           return;
         }
 
         resultsEl.innerHTML = filtered
           .map(
             (item) => `
-            <article class="card">
-              <div>
-                <div class="card-meta">
-                  <a class="pill" href="/category/${escapeHtml(item.category)}">${escapeHtml(item.categoryName)}</a>
-                  <span>${escapeHtml(item.date)}</span>
-                  <span>• ${escapeHtml(item.readingTime)}</span>
-                </div>
+            <article class="article-row">
+              <div class="article-row-meta">
+                <span>${escapeHtml(item.date)}</span>
+                <a class="topic-link" href="/category/${escapeHtml(item.category)}">${escapeHtml(item.categoryName)}</a>
+                <span>${escapeHtml(item.readingTime)}</span>
+              </div>
+              <div class="article-row-body">
                 <h3><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3>
                 <p>${escapeHtml(item.description)}</p>
               </div>
-              <a class="card-footer" href="${escapeHtml(item.url)}">Read guide →</a>
             </article>
           `
           )
@@ -132,7 +130,7 @@ import { CATEGORIES, SITE_TITLE } from '../consts';
         articles = await res.json();
         render();
       } catch {
-        if (statusEl) statusEl.textContent = 'Unable to load search index. Please refresh the page.';
+        if (statusEl) statusEl.textContent = 'Unable to load search index. Refresh the page to retry.';
       }
 
       input?.addEventListener('input', () => {

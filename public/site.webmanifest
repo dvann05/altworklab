@@ -1,0 +1,21 @@
+{
+  "name": "AltWorkLab",
+  "short_name": "AltWorkLab",
+  "description": "Independent field guides on AI workflows, local tools, and open-source software.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#1B5E42",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
