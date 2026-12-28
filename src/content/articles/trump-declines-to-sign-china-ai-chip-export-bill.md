@@ -64,7 +64,7 @@ Even if you never buy a data-center cluster, U.S.–China AI chip export policy 
 
 1. **Faster progress in efficient, smaller models:** Hardware constraints have historically pushed research labs worldwide to squeeze far more performance out of fewer parameters—producing stronger 7B to 32B open-weight models that run comfortably on consumer laptops.
 2. **Continued pressure on cloud GPU pricing:** Tighter compliance, regional GPU allocation shifts, and enterprise demand can keep high-end cloud inference prices volatile, making hybrid cloud-plus-local stacks more attractive for indie teams.
-3. **Stronger case for open-weight local workflows:** Developers who pair cloud APIs with local runners like [Ollama, LM Studio, or Jan](/articles/ollama-vs-lm-studio-vs-jan) insulate their daily workflows from sudden vendor pricing or regional policy shifts. If you want to test what runs offline today, see our guide to the [best free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops).
+3. **Stronger case for open-weight local workflows:** Developers who pair cloud APIs with local runners like [Ollama, LM Studio, or Jan](/articles/ollama-vs-lm-studio-vs-jan) insulate their daily workflows from sudden vendor pricing or regional policy shifts. If you want to test what runs offline today, see our guide to the [best free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops). Alongside hardware export rules, frontier model labs are also tightening software-level safety boundaries—for example, [Google preventing Gemini from breaking digital encryption](/articles/google-prevents-gemini-from-breaking-digital-encryption).
 
 ## Bottom Line
 
