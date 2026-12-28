@@ -91,3 +91,5 @@ Although **Photopea** is freeware rather than open-source, it earns a spot on th
 2. **Need digital drawing, painting, or custom illustrations?** Install **Krita**.
 3. **Editing DSLR/mirrorless RAW photos?** Install **Darktable** or **RawTherapee**.
 4. **Just need to edit a client `.PSD` mockup right now without installing software?** Open **Photopea** in your browser.
+
+If you are also replacing paid UI prototyping or workspace tools in your creative stack, check out our guides to [open-source alternatives to Figma](/articles/best-open-source-alternatives-to-figma) and [free open-source alternatives to Notion](/articles/best-open-source-alternatives-to-notion).

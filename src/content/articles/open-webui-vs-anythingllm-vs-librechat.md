@@ -48,7 +48,7 @@ docker run -d -p 3000:8080 \
   ghcr.io/open-webui/open-webui:main
 ```
 
-* **Best for:** Solo developers, homelab users, and small teams running Ollama or OpenAI-compatible endpoints.
+* **Best for:** Solo developers, homelab users, and small teams running [Ollama, LM Studio, or Jan](/articles/ollama-vs-lm-studio-vs-jan) and OpenAI-compatible endpoints.
 * **Tradeoff:** Rapid release cadence means you should pin container versions in production before upgrading.
 
 ## 2. AnythingLLM — Best for Private Document Workspaces (RAG)
@@ -68,5 +68,5 @@ If your team uses Claude for coding, Gemini for long-context analysis, OpenAI fo
 ## Final Verdict
 
 * **Want the fastest, nicest UI for local Ollama models?** Install **Open WebUI**.
-* **Want to drop in 50 PDFs and ask questions with zero Docker?** Download **AnythingLLM Desktop**.
-* **Managing a team across Claude, OpenAI, Gemini, and local endpoints?** Deploy **LibreChat**.
+* **Want to drop in 50 PDFs and ask questions with zero Docker?** Download **AnythingLLM Desktop** and follow our [private local RAG knowledge base walkthrough](/articles/how-to-build-a-private-local-rag-knowledge-base).
+* **Managing a team across Claude, OpenAI, Gemini, and local endpoints?** Deploy **LibreChat** (or see our broader [free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops) guide for offline transcription and coding tools).

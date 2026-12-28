@@ -60,7 +60,7 @@ Windsurf focuses heavily on **Cascade**, an agentic sidebar designed to inspect 
 
 ### Sample Hybrid Setup (Local Autocomplete + Cloud Chat)
 
-With Ollama running locally (`ollama pull qwen2.5-coder:7b`), you can assign fast local tab-completion while keeping cloud spend near zero:
+With Ollama running locally (`ollama pull qwen2.5-coder:7b`), you can assign fast local tab-completion while keeping cloud spend near zero (see [Ollama vs LM Studio vs Jan](/articles/ollama-vs-lm-studio-vs-jan) if you have not picked a local runtime yet):
 
 ```yaml
 name: Hybrid Local Config
@@ -83,4 +83,4 @@ models:
 
 1. **You code 6+ hours a day and want maximum polish out of the box:** Start with **Cursor**.
 2. **You want a guided agent IDE with a slightly gentler starting price:** Try **Windsurf** for a week on a real side project.
-3. **You refuse to pay another $20/month SaaS fee or need strict local privacy:** Install **Continue** in standard VS Code and pair it with Ollama.
+3. **You refuse to pay another $20/month SaaS fee or need strict local privacy:** Install **Continue** in standard VS Code and pair it with Ollama—or explore more free extensions in our guide to [free AI coding assistants for VS Code](/articles/best-free-ai-coding-assistants-for-vs-code) and our broader [local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops) roundup.

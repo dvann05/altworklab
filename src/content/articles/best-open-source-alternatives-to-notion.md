@@ -81,7 +81,7 @@ If your biggest fear is getting trapped in another proprietary database format, 
 
 ### Trade-Offs
 * **Pros:** Zero vendor lock-in, completely free local storage, easy syncing via Git, Syncthing, or iCloud.
-* **Cons:** Outliner-first (bullet-point) writing style takes a few days to adjust to if you are used to traditional long-form documents.
+* **Cons:** Outliner-first (bullet-point) writing style takes a few days to adjust to if you are used to traditional long-form documents. For a deeper Markdown note-app breakdown, read [Obsidian vs Logseq vs Joplin](/articles/obsidian-vs-logseq-vs-joplin).
 
 ## 4. Anytype — Best for End-to-End Encrypted Personal Knowledge
 
@@ -132,3 +132,5 @@ Switching workspaces is easier if you migrate in stages rather than moving every
 * **Pick Logseq** if you want 100% plain Markdown files you own forever.
 * **Pick Anytype** if end-to-end encryption and mobile speed are top priorities.
 * **Pick Outline** if you are building a fast internal wiki for a remote team.
+
+If your workflow relies more heavily on relational spreadsheets than wikis, compare our [open-source alternatives to Airtable](/articles/best-open-source-alternatives-to-airtable)—and for self-hosted team messaging alongside your wiki, check out the [best open-source alternatives to Slack](/articles/best-open-source-alternatives-to-slack).

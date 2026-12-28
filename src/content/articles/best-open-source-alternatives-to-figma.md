@@ -66,5 +66,5 @@ If your biggest bottleneck is validating flows with real users rather than pixel
 
 You do not need a single monolithic tool to replace a $45/month design suite:
 1. Use **Penpot** for web/app screens, component systems, and CSS Grid handoff.
-2. Use **Inkscape** for logos, custom SVG icons, and vector illustrations.
-3. Export optimized assets directly into your frontend repository with zero monthly per-seat fees.
+2. Use **Inkscape** for logos, custom SVG icons, and vector illustrations, and pair it with our [free open-source alternatives to Photoshop](/articles/best-free-open-source-alternatives-to-photoshop) (GIMP, Krita, or Darktable) for raster editing and thumbnails.
+3. Export optimized assets directly into your frontend repository with zero monthly per-seat fees—and if your remote product team wants to cut chat bills too, see our [open-source alternatives to Slack](/articles/best-open-source-alternatives-to-slack).

@@ -42,7 +42,7 @@ ollama pull qwen2.5:7b
 
 ## Step 2: Connect Your Document Workspace
 
-You have two clean options depending on how you prefer to work:
+You have two clean options depending on how you prefer to work (for a full side-by-side breakdown including LibreChat, read [Open WebUI vs AnythingLLM vs LibreChat](/articles/open-webui-vs-anythingllm-vs-librechat)):
 
 ### Option A: AnythingLLM Desktop (Easiest, Zero Docker)
 1. Download and open **AnythingLLM Desktop**.
@@ -71,4 +71,4 @@ Most disappointing local RAG experiences come from default settings rather than 
 | **16 GB RAM (Apple Silicon / GPU)** | `qwen2.5:7b` | ~20–40 seconds | Fast |
 | **32 GB+ RAM (GPU)** | `qwen2.5:14b` | ~15–25 seconds | Very Fast |
 
-Once indexed, re-querying your personal library takes seconds—offline on a flight, at a café, or inside a strict corporate environment—with **$0 monthly subscription cost**.
+Once indexed, re-querying your personal library takes seconds—offline on a flight, at a café, or inside a strict corporate environment—with **$0 monthly subscription cost**. If you keep your research in plain Markdown vaults, pair this setup with [Obsidian, Logseq, or Joplin](/articles/obsidian-vs-logseq-vs-joplin), or browse our full list of [free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops).

@@ -45,7 +45,7 @@ docker run -d --name nocodb \
   nocodb/nocodb:latest
 ```
 
-* **Strengths:** Instant REST APIs, Kanban/Gallery/Form views, native webhooks for n8n.
+* **Strengths:** Instant REST APIs, Kanban/Gallery/Form views, native webhooks for [n8n automation workflows](/articles/n8n-vs-zapier-vs-make).
 * **Watch out for:** Some enterprise features (like advanced SSO) sit behind paid tiers, though the core community edition covers almost every solo and small-team workflow.
 
 ## 2. Baserow — Best All-Round Airtable Replacement for Teams
@@ -78,6 +78,8 @@ If your Airtable base has slowly turned into a backend for a website, mobile app
 
 ## Which One Should You Pick?
 
-* **Migrating a content calendar or lightweight CRM:** Start with **Baserow** or **Teable**.
+* **Migrating a content calendar or lightweight CRM:** Start with **Baserow** or **Teable** (or pair them with an [open-source Notion alternative](/articles/best-open-source-alternatives-to-notion) if your team also needs long-form wikis and docs).
 * **Connecting directly to an existing SQL database:** Use **NocoDB** or **Directus**.
 * **Replacing messy Excel/Airtable finance or ops trackers:** Choose **Grist**.
+
+Building a full self-hosted team stack? You can also drop per-seat chat fees with our [open-source alternatives to Slack](/articles/best-open-source-alternatives-to-slack).

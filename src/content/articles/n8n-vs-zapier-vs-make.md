@@ -44,11 +44,11 @@ Understanding the billing unit matters more than reading headline plan prices. I
 * **Make (Cloud):** Typically **$10 – $29/month** depending on operation volume and polling intervals.
 * **Zapier (Cloud):** Often **$70 – $150+/month** once you cross 10,000–20,000 tasks per month, especially with multi-step Zaps and webhooks on paid tiers.
 
-If you run high-frequency webhooks, RSS monitors, or AI pipelines, switching from Zapier to Make or self-hosted n8n routinely saves **$600 to $1,500+ per year**.
+If you run high-frequency webhooks, [daily RSS research monitors](/articles/zero-cost-daily-ai-research-workflow), or AI pipelines, switching from Zapier to Make or self-hosted n8n routinely saves **$600 to $1,500+ per year**.
 
 ## 1. n8n — Best for Power Users, AI Agents & Zero Per-Task Fees
 
-**n8n** is a fair-code, source-available workflow engine built for builders who want visual convenience **without** hitting artificial platform limits. Unlike cloud-only tools, n8n lets you loop through arrays cleanly, branch logic, execute custom JavaScript or Python, and connect directly to local AI servers like Ollama.
+**n8n** is a fair-code, source-available workflow engine built for builders who want visual convenience **without** hitting artificial platform limits. Unlike cloud-only tools, n8n lets you loop through arrays cleanly, branch logic, execute custom JavaScript or Python, and connect directly to [local AI servers like Ollama](/articles/best-free-local-ai-tools-for-laptops).
 
 ### Quick Docker Self-Host Setup
 
@@ -75,7 +75,7 @@ docker run -d --restart unless-stopped \
 **Make** (formerly Integromat) hits the sweet spot between ease of use and visual power. Instead of a rigid top-to-bottom list, you drag circular modules onto a visual canvas, add routers for conditional paths, and inspect data bundles moving between steps in real time.
 
 ### Best Use Cases for Make
-* Marketing teams syncing leads between Webflow, Airtable, Gmail, and Slack.
+* Marketing teams syncing leads between Webflow, [Airtable (or self-hosted Airtable alternatives)](/articles/best-open-source-alternatives-to-airtable), Gmail, and [Slack or open-source team chat](/articles/best-open-source-alternatives-to-slack).
 * Solo creators who want visual branching and error handling without touching Docker or a VPS.
 * Agencies building client automations at a fraction of Zapier's monthly cost.
 

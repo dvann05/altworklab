@@ -61,7 +61,7 @@ ollama run llama3.2
 ollama run qwen2.5:7b
 ```
 
-Once installed, Ollama runs silently in the background at `http://localhost:11434`, allowing tools like **Open WebUI**, **Continue**, **AnythingLLM**, and **n8n** to plug into it automatically.
+Once installed, Ollama runs silently in the background at `http://localhost:11434`, allowing tools like **Open WebUI**, **Continue**, **AnythingLLM**, and **n8n** to plug into it automatically. If you are deciding between Ollama, LM Studio, and Jan as your main runtime, see our [Ollama vs LM Studio vs Jan comparison](/articles/ollama-vs-lm-studio-vs-jan).
 
 * **Pros:** Tiny footprint, massive model library, built-in local API, MIT license.
 * **Cons:** Command-line only by itself (pair it with Open WebUI if you want a visual chat history).
@@ -97,14 +97,14 @@ Want the simplicity of LM Studio with full open-source transparency? **Jan** is 
 
 ## 5. AnythingLLM — Best for Chatting with Private PDFs & Docs
 
-Standard chat interfaces forget your files once a thread gets long. **AnythingLLM** is purpose-built for **local Retrieval-Augmented Generation (RAG)**: drop contracts, research PDFs, spreadsheets, or Markdown folders into a workspace, and ask questions with cited sources—completely offline.
+Standard chat interfaces forget your files once a thread gets long. **AnythingLLM** is purpose-built for **local Retrieval-Augmented Generation (RAG)**: drop contracts, research PDFs, spreadsheets, or Markdown folders into a workspace, and ask questions with cited sources—completely offline. For a step-by-step setup, follow our [private local RAG knowledge base guide](/articles/how-to-build-a-private-local-rag-knowledge-base) or compare chat frontends in [Open WebUI vs AnythingLLM vs LibreChat](/articles/open-webui-vs-anythingllm-vs-librechat).
 
 * **Pros:** Native desktop app (no Docker required), built-in local vector database (LanceDB), works seamlessly with Ollama.
 * **Cons:** Chunking quality depends on choosing a good local embedding model (such as `nomic-embed-text`).
 
 ## 6. Continue — Free Local AI Coding Assistant in VS Code
 
-Instead of paying $10–$20/month for cloud coding assistants, install the open-source **Continue** extension in VS Code or JetBrains IDEs and point it at your local Ollama server. You get inline tab autocomplete, chat with your codebase, and instant code refactoring without sending proprietary code to external servers.
+Instead of paying $10–$20/month for cloud coding assistants, install the open-source **Continue** extension in VS Code or JetBrains IDEs and point it at your local Ollama server. You get inline tab autocomplete, chat with your codebase, and instant code refactoring without sending proprietary code to external servers—see our full roundup of [free AI coding assistants for VS Code](/articles/best-free-ai-coding-assistants-for-vs-code).
 
 * **Pros:** Works with small fast autocomplete models (like `qwen2.5-coder:1.5b`) plus larger chat models simultaneously.
 * **Cons:** Tab autocomplete latency depends on your laptop's GPU/Apple Silicon speed.
@@ -120,4 +120,4 @@ Instead of paying $10–$20/month for cloud coding assistants, install the open-
 
 1. **Non-technical writer or researcher:** Install **Jan** for daily chat + **AnythingLLM** for PDF research.
 2. **Developer or automation builder:** Install **Ollama** + **Open WebUI** + **Continue** in VS Code.
-3. **Content creator working with audio/video:** Pair **Ollama** (for summarizing & scripting) with **Whisper.cpp** (for offline transcription).
+3. **Content creator working with audio/video:** Pair **Ollama** (for summarizing & scripting) with **Whisper.cpp** (for offline transcription)—our walkthrough on [automating private meeting notes with Whisper and Ollama](/articles/how-to-automate-meeting-notes-privately-with-whisper-and-ollama) shows the exact pipeline.
