@@ -28,6 +28,7 @@ jobs:
 
       - name: Detect new articles and share
         env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -58,20 +59,41 @@ jobs:
 
           function parseFrontmatter(filePath) {
             const raw = fs.readFileSync(filePath, "utf8");
-            const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n*/);
             if (!match) return null;
             const fm = match[1];
+            const body = raw.slice(match[0].length).trim();
             const getStr = (key) => {
               const m = fm.match(new RegExp("^" + key + ":\\s*(.+)$", "m"));
               return m ? m[1].trim().replace(/^["'\'']|["'\'']$/g, "") : "";
             };
             const draft = /^draft:\s*true$/m.test(fm);
             if (draft) return null;
+
+            const tagsMatch = fm.match(/^tags:\s*\[([^\]]*)\]/m);
+            const rawTags = tagsMatch
+              ? tagsMatch[1].split(",").map((t) => t.trim().replace(/^["'\'']|["'\'']$/g, "")).filter(Boolean)
+              : [];
+            const devtoTags = Array.from(
+              new Set(
+                rawTags
+                  .map((t) => t.toLowerCase().replace(/[^a-z0-9]/g, ""))
+                  .filter((t) => t.length >= 2 && t.length <= 20)
+              )
+            ).slice(0, 4);
+
             const slug = path.basename(filePath, ".md");
+            const url = `${SITE_URL}/articles/${slug}`;
+            const absoluteBody = body.replace(/\]\(\/([^)]+)\)/g, `](${SITE_URL}/$1)`);
+
             return {
+              slug,
               title: getStr("title"),
               description: getStr("description"),
-              url: `${SITE_URL}/articles/${slug}`,
+              url,
+              ogImage: `${SITE_URL}/og/articles/${slug}.png`,
+              tags: devtoTags.length ? devtoTags : ["opensource", "ai", "productivity"],
+              bodyMarkdown: `${absoluteBody}\n\n---\n\n*Originally published on [AltWorkLab](${url}).*`,
             };
           }
 
@@ -84,6 +106,49 @@ jobs:
               await new Promise((r) => setTimeout(r, 10000));
             }
             return false;
+          }
+
+          async function postToDevTo(article) {
+            const apiKey = process.env.DEVTO_API_KEY;
+            if (!apiKey) return false;
+
+            const headers = {
+              "Content-Type": "application/json",
+              "api-key": apiKey,
+              Accept: "application/vnd.forem.api-v1+json",
+            };
+
+            try {
+              const existingRes = await fetch("https://dev.to/api/articles/me/all?per_page=100", { headers });
+              if (existingRes.ok) {
+                const existing = await existingRes.json();
+                if (Array.isArray(existing) && existing.some((a) => a.canonical_url === article.url)) {
+                  console.log("Dev.to skipped (already published):", article.url);
+                  return true;
+                }
+              }
+            } catch (err) {
+              console.warn("Dev.to duplicate check warning:", err.message);
+            }
+
+            const res = await fetch("https://dev.to/api/articles", {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                article: {
+                  title: article.title,
+                  published: true,
+                  body_markdown: article.bodyMarkdown,
+                  canonical_url: article.url,
+                  description: article.description,
+                  main_image: article.ogImage,
+                  tags: article.tags,
+                },
+              }),
+            });
+            const resText = await res.text();
+            console.log("Dev.to status:", res.status, res.ok ? "(published)" : resText.slice(0, 300));
+            return res.ok;
           }
 
           async function postToWebhook(article) {
@@ -174,6 +239,7 @@ jobs:
               return;
             }
             const hasAnyChannel = Boolean(
+              process.env.DEVTO_API_KEY ||
               process.env.SOCIAL_WEBHOOK_URL ||
               process.env.DISCORD_WEBHOOK_URL ||
               (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) ||
@@ -183,11 +249,12 @@ jobs:
               const article = parseFrontmatter(f);
               if (!article || !article.title) continue;
               if (!hasAnyChannel) {
-                console.log("Skipped posting (configure SOCIAL_WEBHOOK_URL, DISCORD_WEBHOOK_URL, TELEGRAM_*, or X_* secrets in GitHub Settings):", article.url);
+                console.log("Skipped posting (configure DEVTO_API_KEY, SOCIAL_WEBHOOK_URL, DISCORD_WEBHOOK_URL, TELEGRAM_*, or X_* secrets in GitHub Settings):", article.url);
                 continue;
               }
               await waitForLiveUrl(article.url);
               await Promise.allSettled([
+                postToDevTo(article),
                 postToWebhook(article),
                 postToDiscord(article),
                 postToTelegram(article),
