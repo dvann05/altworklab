@@ -91,6 +91,80 @@ Once your n8n API gateway is live, you can trigger it from anywhere:
 * **Privacy-first local LLMs:** Connect n8n's AI Agent node to a local Ollama endpoint so internal metrics never leave your server.
 * **Standalone open-source agents:** If you run dedicated developer or personal agents—see our comparison of [OpenClaw vs Hermes Agent](/articles/openclaw-vs-hermes-agent)—point them at your n8n webhook endpoints as controlled API tools instead of giving them browser control or raw cloud credentials.
 
+## Copy-and-Import Starter Template (n8n Sub-Workflow JSON)
+
+Save time by importing this minimal **Gated Write Sub-Workflow** directly into your self-hosted n8n canvas (**Menu → Import from File / Paste JSON**). It accepts `item_id`, `new_status`, and `reason` from an AI Agent tool call, validates inputs in JavaScript, pauses for manual approval via webhook, and executes a scoped `PATCH` request only after approval:
+
+```json
+{
+  "name": "AI Agent Gated Write API Tool",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-subworkflow",
+      "name": "When Called by AI Agent",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { item_id, new_status, reason } = $input.first().json;\nconst allowed = ['PAUSED', 'ACTIVE'];\nif (!item_id || !/^[a-zA-Z0-9_-]{3,40}$/.test(String(item_id))) {\n  throw new Error('Blocked: invalid item_id format.');\n}\nif (!allowed.includes(new_status)) {\n  throw new Error('Blocked: new_status must be PAUSED or ACTIVE.');\n}\nreturn [{ json: { item_id: String(item_id), new_status, reason: String(reason || 'No reason provided') } }];"
+      },
+      "id": "validate-guardrail",
+      "name": "Validate Payload Guardrail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "options": {}
+      },
+      "id": "human-approval-wait",
+      "name": "Wait for Human Approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.example.com/v1/campaigns/{{ $json.item_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: $json.new_status }) }}"
+      },
+      "id": "scoped-api-call",
+      "name": "Scoped API Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "When Called by AI Agent": {
+      "main": [[{ "node": "Validate Payload Guardrail", "type": "main", "index": 0 }]]
+    },
+    "Validate Payload Guardrail": {
+      "main": [[{ "node": "Wait for Human Approval", "type": "main", "index": 0 }]]
+    },
+    "Wait for Human Approval": {
+      "main": [[{ "node": "Scoped API Request", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
+```
+
+After importing, replace `https://api.example.com/v1/campaigns/...` with your official target API endpoint, bind your scoped `Platform - Write (Gated)` OAuth2 credential on the **Scoped API Request** node, and add a Slack or Email notification node right before **Wait for Human Approval** containing `$execution.resumeUrl`.
+
 ## Quick Production Checklist
 
 Before turning your API-first AI workflow on in production, verify all six items:
