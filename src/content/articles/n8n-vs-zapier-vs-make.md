@@ -98,6 +98,6 @@ docker run -d --restart unless-stopped \
 
 ## Final Verdict: Which One Should You Choose?
 
-1. **Choose n8n** if you build AI workflows, run high-volume automations, care about data privacy, or want to keep monthly costs near $5 on your own VPS.
+1. **Choose n8n** if you build AI workflows, run high-volume automations, care about data privacy, or want to keep monthly costs near $5 on your own VPS. As enterprise platforms crack down on brittle browser bots—including [Google's January 2027 ban on unauthorized AI agents on Ad Manager platforms](/articles/google-bans-ai-agents-ad-manager-platforms-january-2027)—see our step-by-step guide on [how to connect AI agents to APIs safely with n8n](/articles/how-to-connect-ai-agents-to-apis-safely-with-n8n).
 2. **Choose Make** if you want a visual, affordable cloud builder with zero server setup.
 3. **Choose Zapier** if you run simple low-volume automations or depend on a niche app that only integrates with Zapier.
