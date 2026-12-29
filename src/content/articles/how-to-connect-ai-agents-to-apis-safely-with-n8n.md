@@ -178,4 +178,4 @@ Before turning your API-first AI workflow on in production, verify all six items
 
 ## Bottom Line
 
-Platform policies are moving decisively away from uncontrolled browser bots and toward verified API access. By using **self-hosted n8n** as a gated **API-first middleware layer**, you keep the speed and flexibility of AI agents while guaranteeing OAuth security, full audit trails, and long-term compliance across every SaaS and ad platform you integrate.
+Platform policies are moving decisively away from uncontrolled browser bots and toward verified API access. By using **self-hosted n8n** as a gated **API-first middleware layer**, you keep the speed and flexibility of AI agents while guaranteeing OAuth security, full audit trails, and long-term compliance across every SaaS and ad platform you integrate. Want to see how direct REST gateways compare with Model Context Protocol and browser automation? Read our guide to [MCP vs REST APIs vs browser agents](/articles/mcp-vs-rest-apis-vs-browser-agents).
