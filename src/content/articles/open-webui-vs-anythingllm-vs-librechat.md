@@ -69,4 +69,4 @@ If your team uses Claude for coding, Gemini for long-context analysis, OpenAI fo
 
 * **Want the fastest, nicest UI for local Ollama models?** Install **Open WebUI**.
 * **Want to drop in 50 PDFs and ask questions with zero Docker?** Download **AnythingLLM Desktop** and follow our [private local RAG knowledge base walkthrough](/articles/how-to-build-a-private-local-rag-knowledge-base).
-* **Managing a team across Claude, OpenAI, Gemini, and local endpoints?** Deploy **LibreChat** (or see our broader [free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops) guide for offline transcription and coding tools).
+* **Managing a team across Claude, OpenAI, Gemini, and local endpoints?** Deploy **LibreChat** to call provider APIs without installing proprietary desktop wrappers (a growing privacy concern following [Anthropic's Claude Desktop Umber Finch fingerprinting backlash](/articles/claude-desktop-umber-finch-fingerprinting-backlash)), or see our broader [free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops) guide for offline transcription and coding tools.

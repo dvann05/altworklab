@@ -81,4 +81,4 @@ Each 7B–8B quantized model takes roughly **4.5 GB to 6 GB of SSD space**. If y
 
 * **Install Ollama** if you want to connect local AI to VS Code, n8n, scripts, or Open WebUI.
 * **Install LM Studio** if you want the easiest visual app to explore Hugging Face models and tune GPU layers.
-* **Install Jan** if you want a simple, clean, 100% open-source desktop chat app with zero terminal commands.
+* **Install Jan** if you want a simple, clean, 100% open-source desktop chat app with zero terminal commands—a practical alternative if recent [Claude Desktop device fingerprinting concerns](/articles/claude-desktop-umber-finch-fingerprinting-backlash) pushed you away from closed-source desktop clients.
