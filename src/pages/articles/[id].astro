@@ -173,7 +173,7 @@ const shareUrl = encodeURIComponent(canonical);
     {article.data.tags.length > 0 && (
       <div class="tags" aria-label="Tags">
         {article.data.tags.map((tag) => (
-          <a class="tag" href={`/tags/${slugifyTag(tag)}`}>#{tag}</a>
+          <a class="tag" href={`/tags/${slugifyTag(tag)}`} rel="nofollow">#{tag}</a>
         ))}
       </div>
     )}

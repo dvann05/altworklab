@@ -169,7 +169,7 @@ const adsenseClient =
         </nav>
 
         <div class="header-actions">
-          <a class="icon-btn" href="/search" aria-label="Search articles">
+          <a class="icon-btn" href="/search" rel="nofollow" aria-label="Search articles">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
@@ -216,7 +216,7 @@ const adsenseClient =
               {CATEGORIES.map((cat) => (
                 <li><a href={`/category/${cat.slug}`}>{cat.name}</a></li>
               ))}
-              <li><a href="/search">Search All Guides</a></li>
+              <li><a href="/search" rel="nofollow">Search All Guides</a></li>
             </ul>
           </div>
 
@@ -240,7 +240,7 @@ const adsenseClient =
                 {social.name}
               </a>
             ))}
-            <a href="/feed">RSS Feed</a>
+            <a href="/feed" rel="nofollow">RSS Feed</a>
             <a href="/sitemap-index.xml">Sitemap</a>
           </div>
         </div>

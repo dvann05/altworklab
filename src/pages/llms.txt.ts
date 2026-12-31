@@ -20,7 +20,6 @@ export async function GET(context: APIContext) {
     '',
     `- [Home](${siteBase}/): Latest practical AI workflows and open-source software field guides.`,
     `- [About](${siteBase}/about): Editorial standards, testing methodology, and mission.`,
-    `- [Feed & Subscribe](${siteBase}/feed): RSS feed subscription options.`,
     `- [Contact](${siteBase}/contact): Editorial inquiries, corrections, and suggestions.`,
     '',
   ];
