@@ -125,6 +125,6 @@ Running local AI safely is simple if you follow four rules:
 
 ## Where to Go Next
 
-* Want to compare Open WebUI against lighter or multi-provider alternatives? See [Open WebUI vs AnythingLLM vs LibreChat](/articles/open-webui-vs-anythingllm-vs-librechat).
+* Want to compare Open WebUI against lighter or multi-provider alternatives? See [Open WebUI vs AnythingLLM vs LibreChat](/articles/open-webui-vs-anythingllm-vs-librechat), or browse our full roundup of the [5 best free open-source alternatives to ChatGPT Team](/articles/best-open-source-alternatives-to-chatgpt-team) if you are rolling out AI for a whole company.
 * Exploring other offline tools like local transcription or code completion? Browse our roundup of the [7 best free local AI tools for laptops](/articles/best-free-local-ai-tools-for-laptops).
 * Curious whether you should stay on Ollama or switch engines for higher throughput? Read [vLLM vs Ollama vs llama.cpp](/articles/vllm-vs-ollama-vs-llama-cpp).
