@@ -89,7 +89,7 @@ You do not have to pick a single layer in isolation. The most resilient 2027 AI 
 
 1. **Use REST APIs as the source of truth:** Connect every SaaS platform, ad account, and database through official OAuth2 endpoints.
 2. **Wrap write actions in a gated workflow engine:** Use self-hosted n8n or a thin backend service to validate payloads, log audit trails, and pause for human approval on high-stakes mutations.
-3. **Expose those safe workflows via MCP:** Let Claude, Cursor, Windsurf, or your open-source agent discover only the narrow, pre-approved tools it actually needs—never raw admin credentials or browser sessions.
+3. **Expose those safe workflows via MCP:** Let Claude, Cursor, Windsurf, or your open-source agent discover only the narrow, pre-approved tools it actually needs—never raw admin credentials or browser sessions. Follow our step-by-step configuration guide on [how to set up MCP servers for local AI agents safely](/articles/how-to-set-up-mcp-servers-for-local-ai-agents).
 
 ## Decision Matrix: Which Integration Should You Choose?
 
